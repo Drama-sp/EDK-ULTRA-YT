@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDK ULTRA - YouTube Oficial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+        
+        body { 
+            background-color: #0f0f0f; 
+            color: #ffffff; 
+            font-family: 'Roboto', sans-serif; 
+            overflow-x: hidden;
+        }
+
+        .verified-badge { 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            width: 14px; 
+            height: 14px; 
+            background-color: #aaa; 
+            border-radius: 50%; 
+            margin-left: 6px; 
+        }
+
+        .banner { 
+            background: linear-gradient(90deg, #1e0044 0%, #4c11f3 50%, #7000ff 100%); 
+            height: 16vw; 
+            min-height: 160px; 
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner::after {
+            content: "EDK ULTRA";
+            position: absolute;
+            right: 5%;
+            bottom: 10%;
+            font-size: 4vw;
+            font-weight: 900;
+            opacity: 0.1;
+            font-style: italic;
+        }
+
+        .pfp-container { 
+            border: 4px solid #0f0f0f; 
+            background-color: #ffffff; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            position: relative;
+            width: 128px;
+            height: 128px;
+        }
+
+        @media (min-width: 768px) {
+            .pfp-container {
+                width: 160px;
+                height: 160px;
+            }
+        }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0f0f0f; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #3f3f3f; border-radius: 10px; }
+        
+        .tab-active {
+            border-bottom: 2px solid white;
+            color: white !important;
+        }
+
+        .yt-sub-button {
+            background-color: #ffffff;
+            color: #0f0f0f;
+            padding: 0 16px;
+            height: 36px;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 36px;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+        }
+
+        .yt-sub-button:hover { background-color: #e5e5e5; }
+        .yt-sub-button.subscribed { background-color: #272727; color: #ffffff; }
+
+        .video-card:hover .thumb-overlay { opacity: 1; }
+        .thumb-overlay { opacity: 0; transition: opacity 0.2s; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+    </style>
+</head>
+<body class="custom-scrollbar">
+
+    <nav class="fixed top-0 w-full bg-[#0f0f0f] flex items-center justify-between px-4 py-2 z-50 border-b border-zinc-800 md:border-none">
+        <div class="flex items-center gap-4">
+            <button class="p-2 hover:bg-zinc-800 rounded-full transition-colors">
+                <svg viewBox="0 0 24 24" class="w-6 h-6 fill-white"><path d="M21 6H3V5h18v1zm0 5H3v1h18v-1zm0 6H3v1h18v-1z"></path></svg>
+            </button>
+            <div class="flex items-center gap-1 cursor-pointer">
+                <svg viewBox="0 0 24 24" class="w-8 h-8 fill-red-600"><path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 .6-.03 1.29-.1 2.09-.06.8-.15 1.43-.28 1.9-.13.47-.33.86-.6 1.17-.27.31-.63.55-1.07.73-.44.18-1.09.32-1.95.43-.86.11-1.92.17-3.18.18L12 18.5c-1.26-.01-2.32-.07-3.18-.18-.86-.11-1.51-.25-1.95-.43-.44-.18-.8-.42-1.07-.73-.27-.31-.47-.7-.6-1.17-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L4.82 12c0-.6.03-1.29.1-2.09.06-.8.15-1.43.28-1.9.13-.47.33-.86.6-1.17.27-.31.63-.55 1.07-.73.44-.18 1.09-.32 1.95-.43.86-.11 1.92-.17 3.18-.18L12 5.5c1.26.01 2.32.07 3.18.18.86.11 1.51.25 1.95.43.44.18.8.42 1.07.73.27.31.47.7.6 1.17z"></path></svg>
+                <span class="font-bold text-xl tracking-tighter">YouTube</span>
+            </div>
+        </div>
+        
+        <div class="hidden md:flex flex-1 max-w-[600px] items-center gap-4 ml-10">
+            <div class="flex flex-1 group">
+                <input type="text" placeholder="Buscar en EDK ULTRA" class="w-full bg-zinc-900 border border-zinc-800 rounded-l-full px-4 py-2 focus:border-blue-500 outline-none placeholder-zinc-500">
+                <button class="bg-zinc-800 border border-l-0 border-zinc-800 rounded-r-full px-5 py-2 hover:bg-zinc-700 transition-colors">
+                    <svg viewBox="0 0 24 24" class="w-5 h-5 fill-white"><path d="M20.87 20.17l-5.59-5.59C16.35 13.35 17 11.75 17 10c0-3.87-3.13-7-7-7s-7 3.13-7 7 3.13 7 7 7c1.75 0 3.35-.65 4.58-1.71l5.59 5.59.7-.71zM10 16c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <div id="user-pfp" class="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center font-bold text-xs cursor-pointer hover:bg-indigo-500 transition-colors">U</div>
+        </div>
+    </nav>
+
+    <main class="pt-14 pb-20 md:pb-0">
+        <div class="banner"></div>
+
+        <div class="max-w-[1284px] mx-auto px-4 md:px-16 pt-6">
+            <div class="flex flex-col md:flex-row gap-6 items-start md:items-center">
+                <div class="pfp-container rounded-full flex-shrink-0 flex items-center justify-center overflow-hidden">
+                    <svg viewBox="0 0 100 100" class="w-full h-full">
+                        <circle cx="50" cy="50" r="50" fill="#4c11f3"/>
+                        <text x="50" y="65" font-family="Arial" font-size="40" fill="white" font-weight="900" text-anchor="middle">EDK</text>
+                    </svg>
+                </div>
+
+                <div class="flex-1">
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-3xl md:text-4xl font-bold tracking-tight">EDK ULTRA</h1>
+                        <span class="verified-badge" title="Verificado">
+                            <svg viewBox="0 0 24 24" class="w-3 h-3 fill-white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path></svg>
+                        </span>
+                    </div>
+                    <div class="text-zinc-400 mt-1 flex flex-wrap gap-x-2 text-sm md:text-base font-medium">
+                        <span>@EDK_ULTRA</span>
+                        <span>•</span>
+                        <span id="sub-count" class="text-white">378.113</span> suscriptores
+                        <span>•</span>
+                        <span>142 vídeos</span>
+                    </div>
+                    <p class="text-zinc-400 mt-2 text-sm md:max-w-3xl line-clamp-2">
+                        Canal oficial de EDK ULTRA. Investigaciones de PLS DONATE, filtraciones de haz3mn y quataun. Únete a la comunidad más exclusiva de Roblox.
+                    </p>
+                    <div class="flex items-center gap-3 mt-4">
+                        <button id="btn-subscribe" onclick="subscribeReal()" class="yt-sub-button">
+                            Suscribirse
+                        </button>
+                        <button id="btn-join" class="bg-zinc-800 hover:bg-zinc-700 px-5 py-2 rounded-full font-bold transition-colors">Unirse</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-6 md:gap-10 mt-8 border-b border-zinc-800 overflow-x-auto whitespace-nowrap scrollbar-hide text-sm font-medium text-zinc-400">
+                <button onclick="setTab('inicio')" id="tab-inicio" class="pb-3 tab-active transition-colors hover:text-white">Inicio</button>
+                <button onclick="setTab('videos')" id="tab-videos" class="pb-3 transition-colors hover:text-white">Vídeos</button>
+                <button onclick="setTab('shorts')" id="tab-shorts" class="pb-3 transition-colors hover:text-white">Shorts</button>
+                <button onclick="setTab('comunidad')" id="tab-comunidad" class="pb-3 transition-colors hover:text-white">Comunidad</button>
+                <button onclick="setTab('info')" id="tab-info" class="pb-3 transition-colors hover:text-white">Información</button>
+            </div>
+
+            <div id="tab-content" class="py-8">
+                <div class="flex justify-center items-center py-20">
+                    <div class="w-8 h-8 border-4 border-t-purple-600 border-zinc-800 rounded-full animate-spin"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, updateDoc, increment, collection, onSnapshot, addDoc, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let user = null;
+        let currentTab = 'inicio';
+
+        const getStatsDoc = () => doc(db, 'artifacts', appId, 'public', 'data', 'stats', 'global');
+        const getCommentsCol = () => collection(db, 'artifacts', appId, 'public', 'data', 'comments');
+
+        // Generador de SVG para miniaturas
+        const getThumbnailSVG = (title, type = 'video') => {
+            const isShort = type === 'short';
+            const width = isShort ? 225 : 400;
+            const height = isShort ? 400 : 225;
+            
+            let icon = '';
+            let color = '#4c11f3';
+
+            if (title.toLowerCase().includes('filtraciones') || title.toLowerCase().includes('sepas')) {
+                icon = '<path d="M12 2C9.24 2 7 4.24 7 7v3H6c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8c0-1.1-.9-2-2-2h-1V7c0-2.76-2.24-5-5-5zm-2 5c0-1.1.9-2 2-2s2 .9 2 2v3h-4V7zm2 10c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" fill="white"/>';
+                color = '#7c3aed';
+            } else if (title.toLowerCase().includes('donate')) {
+                icon = '<path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.65-.5-.65C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.41 12.25 12 8.66l3.59 3.59L17 10.83 14.92 8H20v6z" fill="white"/>';
+                color = '#2563eb';
+            } else if (title.toLowerCase().includes('entrevista') || title.toLowerCase().includes('hablando')) {
+                icon = '<path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" fill="white"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" fill="white"/>';
+                color = '#db2777';
+            } else {
+                icon = '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" fill="white"/>';
+            }
+
+            return `data:image/svg+xml;base64,${btoa(`
+                <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:${color};stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#000000;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#grad)" />
+                    <g transform="translate(${(width/2)-40}, ${(height/2)-40}) scale(3.5)">
+                        ${icon}
+                    </g>
+                    <text x="20" y="${height-20}" font-family="Arial" font-size="24" fill="white" font-weight="bold" opacity="0.8">EDK ULTRA</text>
+                </svg>
+            `)}`;
+        };
+
+        async function initAuth() {
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                await signInWithCustomToken(auth, __initial_auth_token);
+            } else {
+                await signInAnonymously(auth);
+            }
+        }
+
+        onAuthStateChanged(auth, (u) => {
+            user = u;
+            if (user) {
+                const pfp = document.getElementById('user-pfp');
+                if (pfp) pfp.innerText = user.uid.substring(0, 1).toUpperCase();
+                startListeners();
+                renderTab();
+            }
+        });
+
+        initAuth();
+
+        function startListeners() {
+            if (!user) return;
+            onSnapshot(getStatsDoc(), (snap) => {
+                if (snap.exists()) {
+                    const count = snap.data().subscribers || 378113;
+                    const el = document.getElementById('sub-count');
+                    if (el) el.innerText = count.toLocaleString();
+                } else {
+                    setDoc(getStatsDoc(), { subscribers: 378113 }, { merge: true });
+                }
+            });
+        }
+
+        window.subscribeReal = async () => {
+            if (!user) return;
+            window.open('https://www.youtube.com/@3ldramaking?sub_confirmation=1', '_blank');
+            const btn = document.getElementById('btn-subscribe');
+            if (btn) {
+                btn.innerText = "Suscrito";
+                btn.classList.add('subscribed');
+                btn.onclick = null;
+            }
+            try {
+                await updateDoc(getStatsDoc(), { subscribers: increment(1) });
+            } catch (e) {
+                console.error(e);
+            }
+        };
+
+        window.setTab = (tab) => {
+            document.querySelectorAll('[id^="tab-"]').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-zinc-400');
+            });
+            const activeTabBtn = document.getElementById(`tab-${tab}`);
+            if (activeTabBtn) {
+                activeTabBtn.classList.add('tab-active');
+                activeTabBtn.classList.remove('text-zinc-400');
+            }
+            currentTab = tab;
+            renderTab();
+        };
+
+        async function postComment() {
+            const input = document.getElementById('comment-input');
+            const text = input ? input.value.trim() : "";
+            if (!text || !user) return;
+            input.value = '';
+            try {
+                await addDoc(getCommentsCol(), {
+                    userId: user.uid,
+                    text: text,
+                    timestamp: Date.now()
+                });
+            } catch (e) { console.error(e); }
+        }
+
+        function renderTab() {
+            const container = document.getElementById('tab-content');
+            if (!container) return;
+            
+            if (currentTab === 'inicio') {
+                const mainTitle = "LO QUE HAZ3MN NO QUIERE QUE SEPAS | Filtraciones de Quataun";
+                container.innerHTML = `
+                    <div class="flex flex-col lg:flex-row gap-10 animate-fade-in">
+                        <div class="flex-1">
+                            <div class="aspect-video bg-zinc-900 rounded-xl overflow-hidden relative group cursor-pointer shadow-lg border border-zinc-800">
+                                <img src="${getThumbnailSVG(mainTitle)}" class="w-full h-full object-cover" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-8">
+                                    <h2 class="text-3xl font-bold leading-tight text-white">${mainTitle}</h2>
+                                </div>
+                                <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 text-white">
+                                    <svg viewBox="0 0 24 24" class="w-20 h-20 fill-current"><path d="M8 5v14l11-7z"></path></svg>
+                                </div>
+                            </div>
+                            <div class="mt-12">
+                                <h3 class="text-xl font-bold mb-6 text-white">Comentarios</h3>
+                                <div class="flex gap-4 mb-8">
+                                    <div class="w-10 h-10 rounded-full bg-indigo-600 flex items-center justify-center font-bold flex-shrink-0 text-white">${user ? user.uid[0].toUpperCase() : 'U'}</div>
+                                    <div class="flex-1">
+                                        <input id="comment-input" type="text" placeholder="Añade un comentario..." class="w-full bg-transparent border-b border-zinc-800 pb-2 focus:border-white outline-none transition-colors text-white">
+                                        <div class="flex justify-end mt-2">
+                                            <button id="submit-comment" class="bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-bold hover:bg-blue-500 transition-colors">Comentar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="comments-list" class="space-y-6"></div>
+                            </div>
+                        </div>
+                        <div class="w-full lg:w-[400px]">
+                            <h3 class="font-bold mb-6 text-lg text-white">Próximo vídeo</h3>
+                            <div class="space-y-5">
+                                ${Array(5).fill(0).map((_, i) => {
+                                    const title = `Secretos de PLS DONATE #${String(i+1).padStart(2, '0')} - EDK Especial`;
+                                    return `
+                                    <div class="flex gap-3 cursor-pointer group">
+                                        <div class="w-40 aspect-video bg-zinc-800 rounded-lg flex-shrink-0 overflow-hidden relative shadow-md">
+                                            <img src="${getThumbnailSVG(title)}" class="w-full h-full object-cover" />
+                                        </div>
+                                        <div class="flex-1">
+                                            <h4 class="text-sm font-bold line-clamp-2 leading-snug text-zinc-100 group-hover:text-white">${title}</h4>
+                                            <p class="text-xs text-zinc-400 mt-1">EDK ULTRA ✓</p>
+                                            <p class="text-xs text-zinc-500">120k vistas</p>
+                                        </div>
+                                    </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                loadComments();
+                const submitBtn = document.getElementById('submit-comment');
+                if (submitBtn) submitBtn.onclick = postComment;
+            } else if (currentTab === 'videos') {
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 gap-y-10 animate-fade-in">
+                        ${Array(12).fill(0).map((_, i) => {
+                            const title = i % 2 === 0 ? "Entrevista exclusiva con quataun sobre el hack" : "Filtraciones masivas de PLS DONATE parte " + (i+1);
+                            return `
+                            <div class="cursor-pointer group video-card">
+                                <div class="aspect-video bg-zinc-800 rounded-xl mb-3 overflow-hidden relative shadow-md border border-zinc-800">
+                                    <img src="${getThumbnailSVG(title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                                    <div class="absolute bottom-2 right-2 bg-black/80 px-1 rounded text-[10px] font-bold text-white">12:0${i}</div>
+                                </div>
+                                <h4 class="font-bold text-sm line-clamp-2 text-white group-hover:text-blue-400 transition-colors">${title}</h4>
+                                <div class="text-zinc-400 text-xs mt-1">
+                                    <p>EDK ULTRA ✓</p>
+                                    <p>${(i+1)*12}k vistas • hace ${i+1} días</p>
+                                </div>
+                            </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            } else if (currentTab === 'shorts') {
+                container.innerHTML = `
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 animate-fade-in">
+                        ${Array(12).fill(0).map((_, i) => {
+                            const title = `EDK Short #${i+1}`;
+                            return `
+                            <div class="cursor-pointer group">
+                                <div class="aspect-[9/16] bg-zinc-800 rounded-xl mb-3 overflow-hidden relative shadow-md">
+                                    <img src="${getThumbnailSVG(title, 'short')}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                                    <div class="absolute bottom-3 left-3 right-3">
+                                        <h4 class="text-white text-xs font-bold line-clamp-2">${title} - Lo nuevo de haz3mn</h4>
+                                        <p class="text-[10px] text-zinc-300 mt-1">1.2M vistas</p>
+                                    </div>
+                                </div>
+                            </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `<div class="text-center py-24 text-zinc-500 font-medium animate-fade-in">Esta sección estará disponible próximamente en EDK ULTRA.</div>`;
+            }
+
+            const joinBtn = document.getElementById('btn-join');
+            if (joinBtn) {
+                joinBtn.onclick = () => window.open('https://www.roblox.com/share/g/89024247', '_blank');
+            }
+        }
+
+        function loadComments() {
+            const list = document.getElementById('comments-list');
+            if (!list) return;
+            const q = query(getCommentsCol(), orderBy('timestamp', 'desc'), limit(20));
+            onSnapshot(q, (snap) => {
+                if (!list) return;
+                list.innerHTML = snap.docs.map(doc => {
+                    const data = doc.data();
+                    const initials = data.userId ? data.userId[0].toUpperCase() : '?';
+                    return `
+                        <div class="flex gap-4 group animate-fade-in">
+                            <div class="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center font-bold text-xs flex-shrink-0 border border-zinc-700 text-white">${initials}</div>
+                            <div class="flex-1 border-b border-zinc-900 pb-4">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="text-sm font-bold text-white">@usuario_${data.userId?.substring(0, 4) || 'anon'}</span>
+                                    <span class="text-xs text-zinc-500">hace un momento</span>
+                                </div>
+                                <p class="text-sm text-zinc-200 leading-relaxed">${data.text}</p>
+                                <div class="flex items-center gap-4 mt-2">
+                                    <button class="flex items-center gap-1 text-xs text-zinc-400 hover:text-white transition-colors">
+                                        <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"></path></svg>
+                                        Útil
+                                    </button>
+                                    <button class="text-xs text-zinc-400 hover:text-white transition-colors font-bold uppercase">Responder</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            });
+        }
+    </script>
+</body>
+</html>
